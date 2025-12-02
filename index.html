@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+<nav class="navbar">
+    <div class="navbar-container">
+        <div class="navbar-logo">
+            <i class="fas fa-flask"></i>
+            <span>SciCon 2023</span>
+        </div>
+        <ul class="navbar-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="index.html" class="active">Submit Proposal</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+</nav>
+    <!-- Background Image -->
+    <div class="background-image"></div>
+    
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-flask"></i> Proposal Submission</h1>
+            <p>Submit your research proposal for the International Scientific Conference</p>
+        </header>
+
+        <main>
+            <form id="proposalForm" novalidate>
+                <!-- Proposer Information -->
+                <section class="form-section">
+                    <h3><i class="fas fa-user"></i> Proposer Information</h3>
+                    
+                    <div class="form-group">
+                        <label for="fullName">Full Name<span class="required">*</span></label>
+                        <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+                        <span class="error" id="fullName-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address<span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required placeholder="you@example.com">
+                        <span class="error" id="email-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="institution">Institution/Organization<span class="required">*</span></label>
+                        <input type="text" id="institution" name="institution" required placeholder="University/Institution">
+                        <span class="error" id="institution-error"></span>
+                    </div>
+                </section>
+
+                <!-- Proposal Details -->
+                <section class="form-section">
+                    <h3><i class="fas fa-file-alt"></i> Proposal Details</h3>
+
+                    <div class="form-group">
+                        <label for="title">Proposal Title<span class="required">*</span></label>
+                        <input type="text" id="title" name="title" required placeholder="Enter proposal title">
+                        <span class="error" id="title-error"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="authors">Authors<span class="required">*</span></label>
+                        <textarea id="authors" name="authors" rows="3" required placeholder="List all authors (separated by comma)"></textarea>
+                        <span class="error" id="authors-error"></span>
+                     </div>
+                    
+                    <div class="form-group">
+                        <label for="type">Presentation Type<span class="required">*</span></label>
+                        <select id="type" name="type" required>
+                            <option value="" disabled selected>Select Type</option>
+                            <option value="oral">Oral Presentation</option>
+                            <option value="poster">Poster Presentation</option>
+                        </select>
+                        <span class="error" id="type-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="abstract">Abstract (<span id="wordCount">0</span>/300 words)<span class="required">*</span></label>
+                        <textarea id="abstract" name="abstract" rows="6" required placeholder="Provide a brief summary of your proposal..."></textarea>
+                        <span class="error" id="abstract-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="budget">Estimated Budget (USD)<span class="required">*</span></label>
+                        <input type="number" id="budget" name="budget" min="0" required placeholder="10000">
+                        <span class="error" id="budget-error"></span>
+                    </div>
+                </section>
+
+                <!-- Documents -->
+                <section class="form-section">
+                    <h3><i class="fas fa-paperclip"></i> Supporting Documents</h3>
+                    
+                    <div class="form-group">
+                        <label for="document">Upload Proposal Document (PDF)<span class="required">*</span></label>
+                        <input type="file" id="document" name="document" accept=".pdf" required>
+                        <p class="note">Maximum file size: 10MB</p>
+                        <span class="error" id="document-error"></span>
+                    </div>
+                </section>
+
+                <!-- Status Management -->
+                <section class="form-section status-section">
+                    <h3><i class="fas fa-tasks"></i> Proposal Status</h3>
+                    <div class="form-group">
+                        <label for="status">Current Status</label>
+                        <select id="status" name="status" disabled>
+                            <option value="pending">Pending</option>
+                            <option value="under-review">Under Review</option>
+                            <option value="accepted">Accepted</option>
+                            <option value="refused">Refused</option>
+                        </select>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button type="button" id="modifyBtn" class="btn-secondary"><i class="fas fa-edit"></i> Modify</button>
+                        <button type="button" id="withdrawBtn" class="btn-secondary"><i class="fas fa-trash"></i> Withdraw</button>
+                        <p id="deadline">Deadline: <span id="deadlineDate"></span></p>
+                    </div>
+                </section>
+
+                <div class="form-group terms">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">
+                        I agree to the <a href="#" target="_blank">Terms & Conditions</a><span class="required">*</span>
+                    </label>
+                    <span class="error" id="terms-error"></span>
+                </div>
+
+                <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Submit Proposal</button>
+            </form>
+
+            <!-- Notification -->
+            <div id="notification" class="notification"></div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

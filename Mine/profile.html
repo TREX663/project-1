@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SciCon 2023 - Profile</title>
+    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>SciCon 2023</h2>
+        <a href="index.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="index.html"><i class="fas fa-file-alt"></i> Proposals</a>
+        <a href="profile.html" class="active"><i class="fas fa-user"></i> Profile</a>
+        <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <i class="fas fa-flask"></i>
+                <span>SciCon 2023</span>
+            </div>
+            <ul class="navbar-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="index.html">Submit Proposal</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="profile-card">
+            <div class="avatar">
+                <img src="https://i.pravatar.cc/150?img=12" alt="User Avatar">
+            </div>
+            <h2>Dr. Jane Doe</h2>
+            <p><i class="fas fa-envelope"></i> jane.doe@example.com</p>
+            <p><i class="fas fa-university"></i> University of Science</p>
+
+            <!-- Hobbies / Interests -->
+            <div class="section">
+                <h3><i class="fas fa-heart"></i> Hobbies & Interests</h3>
+                <ul>
+                    <li>Scientific Research</li>
+                    <li>Data Analysis</li>
+                    <li>Photography</li>
+                    <li>Traveling</li>
+                </ul>
+            </div>
+
+            <!-- Achievements -->
+            <div class="section">
+                <h3><i class="fas fa-trophy"></i> Achievements</h3>
+                <ul>
+                    <li>Published 10+ research papers</li>
+                    <li>Recipient of the Young Scientist Award 2023</li>
+                    <li>Speaker at International Conferences</li>
+                </ul>
+            </div>
+
+            <!-- Profile Actions -->
+            <div class="profile-actions">
+                <button class="btn-edit"><i class="fas fa-edit"></i> Edit Profile</button>
+                <button class="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="background-image"></div>
+    <script src="profile.js"></script>
+</body>
+</html>
+Z

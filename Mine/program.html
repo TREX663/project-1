@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Scientific Program Builder</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="program.css" />
+</head>
+<body>
+<section class="program-section" id="scientific-program">
+  <h2>6. Development of the scientific program</h2>
+  <small>Create sessions, assign accepted papers, and visualize the program day by day.</small>
+
+  <div class="program-layout">
+    <!-- Left: session creation form -->
+    <div class="program-form">
+      <h3>Session creation</h3>
+
+      <form id="sessionForm">
+        <div class="field-row">
+          <div class="form-group">
+            <label for="sessionTitle">Title</label>
+            <input type="text" id="sessionTitle" required placeholder="e.g. Machine Learning Applications" />
+          </div>
+          <div class="form-group">
+            <label for="sessionDay">Day</label>
+            <select id="sessionDay" required>
+              <option value="day1">Day 1</option>
+              <option value="day2">Day 2</option>
+              <option value="day3">Day 3</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="form-group">
+            <label for="sessionStart">Start time</label>
+            <input type="time" id="sessionStart" required />
+          </div>
+          <div class="form-group">
+            <label for="sessionEnd">End time</label>
+            <input type="time" id="sessionEnd" required />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="form-group">
+            <label for="sessionRoom">Room</label>
+            <input type="text" id="sessionRoom" placeholder="e.g. Room A" />
+          </div>
+          <div class="form-group">
+            <label for="sessionChair">Session chair</label>
+            <input type="text" id="sessionChair" placeholder="e.g. Prof. Smith" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="sessionPapers">Accepted papers (IDs or titles)</label>
+          <textarea id="sessionPapers" placeholder="Paper 101, Paper 256, Paper 312"></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn-secondary" id="resetForm">Clear</button>
+          <button type="submit" class="btn-primary">Add to program</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Right: visual program (day by day) -->
+    <div class="program-preview">
+      <div class="program-preview-header">
+        <h3>Program overview</h3>
+        <div class="program-day-select">
+          <button type="button" data-day="day1" class="active">Day 1</button>
+          <button type="button" data-day="day2">Day 2</button>
+          <button type="button" data-day="day3">Day 3</button>
+        </div>
+      </div>
+
+      <ul class="session-list" id="sessionList">
+        <li class="empty-state">No sessions yet for this day. Add a session using the form.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- JS -->
+<script src="program.js"></script>
+</body>
+</html>

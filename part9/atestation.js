@@ -32,6 +32,7 @@ function getSelectedRoles() {
  * des types d’attestations sélectionnés.
  */
 function generateCertificatesPreview() {
+  console.log("Preview button clicked");
   const roles = getSelectedRoles();
   const statusEl = document.getElementById("certStatus");
 
@@ -41,8 +42,13 @@ function generateCertificatesPreview() {
     return;
   }
 
-  statusEl.textContent =
-    "Prévisualisation des attestations pour : " + roles.join(", ") + ".";
+  let previewText = "Aperçu des attestations :\n";
+  roles.forEach(role => {
+    previewText += `\nAttestation pour ${role} :\n`;
+    previewText += "Ceci certifie que [Nom] a participé en tant que " + role + ".\n";
+  });
+
+  statusEl.innerHTML = previewText.replace(/\n/g, '<br>');
 }
 
 /**
@@ -52,12 +58,34 @@ function generateCertificatesPreview() {
  * (À remplacer plus tard par une vraie génération de PDF côté serveur ou jsPDF.)
  */
 function downloadCertificatesPDF() {
+  console.log("Download PDF button clicked");
+  const roles = getSelectedRoles();
   const statusEl = document.getElementById("certStatus");
-  statusEl.textContent =
-    "Préparation du PDF des attestations… (exemple de démonstration)";
 
-  // Exemple simple : ouvrir la boîte de dialogue d’impression
-  window.print();
+  if (!roles.length) {
+    statusEl.textContent = "Aucun type sélectionné. Veuillez cocher au moins une catégorie.";
+    return;
+  }
+
+  statusEl.textContent = "Génération du PDF en cours...";
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  doc.setFontSize(20);
+  doc.text("Attestations de Participation", 20, 30);
+
+  doc.setFontSize(12);
+  doc.text("Types sélectionnés :", 20, 50);
+  roles.forEach((role, index) => {
+    doc.text(`- ${role}`, 30, 60 + index * 10);
+  });
+
+  doc.text("Généré automatiquement le " + new Date().toLocaleDateString('fr-FR'), 20, 100);
+
+  doc.save("attestations.pdf");
+
+  statusEl.textContent = "PDF généré et téléchargé.";
 }
 
 /**
@@ -66,6 +94,7 @@ function downloadCertificatesPDF() {
  * Calcule le taux d’acceptation et met à jour le texte de statut.
  */
 function refreshStatistics() {
+  console.log("Refreshing statistics");
   const subEl = document.getElementById("statSubmissions");
   const accEl = document.getElementById("statAcceptance");
   const instEl = document.getElementById("statInstitutions");

@@ -1,0 +1,107 @@
+// Fake demo data used to populate statistics
+const demoStats = {
+  submissions: 245,
+  accepted: 132,
+  institutions: 37,
+  countries: 18
+};
+
+/**
+ * getSelectedRoles
+ * Retourne un tableau avec les types d’attestations cochés
+ * (participants, communicants, comité, organisateurs).
+ */
+function getSelectedRoles() {
+  const checkboxes = document.querySelectorAll(".role-checkbox");
+  const selected = [];
+
+  checkboxes.forEach((box) => {
+    if (box.checked) {
+      selected.push(box.value);
+    }
+  });
+
+  return selected;
+}
+
+/**
+ * generateCertificatesPreview
+ * Affiche un message de prévisualisation en fonction
+ * des types d’attestations sélectionnés.
+ */
+function generateCertificatesPreview() {
+  const roles = getSelectedRoles();
+  const statusEl = document.getElementById("certStatus");
+
+  if (!roles.length) {
+    statusEl.textContent =
+      "Aucun type sélectionné. Veuillez cocher au moins une catégorie.";
+    return;
+  }
+
+  statusEl.textContent =
+    "Prévisualisation des attestations pour : " + roles.join(", ") + ".";
+}
+
+/**
+ * downloadCertificatesPDF
+ * Simule le téléchargement des attestations en PDF.
+ * Ici, on utilise simplement window.print() comme exemple.
+ * (À remplacer plus tard par une vraie génération de PDF côté serveur ou jsPDF.)
+ */
+function downloadCertificatesPDF() {
+  const statusEl = document.getElementById("certStatus");
+  statusEl.textContent =
+    "Préparation du PDF des attestations… (exemple de démonstration)";
+
+  // Exemple simple : ouvrir la boîte de dialogue d’impression
+  window.print();
+}
+
+/**
+ * refreshStatistics
+ * Met à jour les statistiques affichées à partir des données de démonstration.
+ * Calcule le taux d’acceptation et met à jour le texte de statut.
+ */
+function refreshStatistics() {
+  const subEl = document.getElementById("statSubmissions");
+  const accEl = document.getElementById("statAcceptance");
+  const instEl = document.getElementById("statInstitutions");
+  const countryEl = document.getElementById("statCountries");
+  const statusEl = document.getElementById("statsStatus");
+
+  const { submissions, accepted, institutions, countries } = demoStats;
+  const acceptanceRate =
+    submissions === 0 ? 0 : Math.round((accepted / submissions) * 100);
+
+  subEl.textContent = submissions.toString();
+  accEl.textContent = acceptanceRate + " %";
+  instEl.textContent = institutions + " institutions";
+  countryEl.textContent = countries + " pays";
+
+  statusEl.textContent = "Statistiques actualisées à partir des données de démo.";
+}
+
+/**
+ * attachEventHandlers
+ * Connecte les boutons de l’interface aux fonctions ci‑dessus.
+ */
+function attachEventHandlers() {
+  document
+    .getElementById("btnPreviewCert")
+    .addEventListener("click", generateCertificatesPreview);
+
+  document
+    .getElementById("btnDownloadPDF")
+    .addEventListener("click", downloadCertificatesPDF);
+
+  document
+    .getElementById("btnRefreshStats")
+    .addEventListener("click", refreshStatistics);
+}
+
+// Initialisation après chargement de la page
+document.addEventListener("DOMContentLoaded", () => {
+  attachEventHandlers();
+  refreshStatistics(); // remplir les stats dès l’ouverture
+});

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Génération des attestations et statistiques</title>
+  <link rel="stylesheet" href="atestation.css" />
+</head>
+<body>
+
+<section class="cert-stats" id="section-cert-stats">
+  <h2>9. Génération des attestations et statistiques</h2>
+
+  <div class="cert-stats-grid">
+    <!-- Left: automatic certificates -->
+    <div class="card">
+      <h3>Attestations automatiques</h3>
+      <p>Sélectionnez le type d’attestation à générer.</p>
+      <div class="checkbox-group">
+        <label><input type="checkbox" class="role-checkbox" value="participants" checked> Participants</label>
+        <label><input type="checkbox" class="role-checkbox" value="communicants" checked> Communicants</label>
+        <label><input type="checkbox" class="role-checkbox" value="comite"> Membres du comité</label>
+        <label><input type="checkbox" class="role-checkbox" value="organisateurs"> Organisateurs</label>
+      </div>
+
+      <button id="btnPreviewCert" class="btn primary">Prévisualiser les attestations</button>
+      <button id="btnDownloadPDF" class="btn outline">Télécharger les attestations en PDF</button>
+      <p id="certStatus" class="status-text"></p>
+    </div>
+
+    <!-- Right: automatic statistics -->
+    <div class="card">
+      <h3>Statistiques automatiques</h3>
+      <p>Vue synthétique de l’activité scientifique de l’événement.</p>
+
+      <ul class="stats-list">
+        <li><span>Nombre de soumissions :</span> <strong id="statSubmissions">0</strong></li>
+        <li><span>Taux d’acceptation :</span> <strong id="statAcceptance">0 %</strong></li>
+        <li><span>Répartition par institution :</span> <strong id="statInstitutions">–</strong></li>
+        <li><span>Participation par pays :</span> <strong id="statCountries">–</strong></li>
+      </ul>
+
+      <button id="btnRefreshStats" class="btn secondary">Actualiser les statistiques</button>
+      <p id="statsStatus" class="status-text"></p>
+    </div>
+  </div>
+</section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="atestation.js"></script>
+</body>
+</html>
